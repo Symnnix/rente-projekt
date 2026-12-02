@@ -1,0 +1,3 @@
+Hier kommen eigene Bilder der Projektgruppe hin, zum Beispiel ein Gruppenfoto oder historische Bilder.
+Zu jedem Bild bitte eine Textdatei mit gleichem Namen anlegen (zum Beispiel gruppenfoto.txt), in der Quelle und Lizenz stehen.
+Bilder vorher auf hoechstens 1600 px Breite verkleinern und als WebP speichern.

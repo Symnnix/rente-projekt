@@ -1,0 +1,9 @@
+{
+  "name": "rente-projekt",
+  "private": true,
+  "description": "Website zur Projektarbeit über das deutsche Rentensystem (econo=me 2026/27). Keine Abhängigkeiten, kein Build-Schritt.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

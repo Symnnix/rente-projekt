@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz zur Rente | Rente verstehen</title>
+  <meta name="description" content="Zehn Fragen zur Geschichte und zur aktuellen Lage der gesetzlichen Rente.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-variabel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html">
+        <svg viewBox="0 0 48 24" aria-hidden="true"><rect x="1" y="4" width="46" height="16" fill="#ffce1f" stroke="#000" stroke-width="2"/><path d="M7 4v7M12 4v4M17 4v4M22 4v7M27 4v4M32 4v4M37 4v7M42 4v4" stroke="#000" stroke-width="2"/></svg>
+        <span>Rente verstehen</span>
+      </a>
+      <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation">
+        <svg class="auf" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5"/></svg>
+        <svg class="zu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span class="knopf-text">Menü</span>
+      </button>
+      <nav class="navigation" id="navigation" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="entwicklung.html">Entwicklung</a></li>
+          <li><a href="aktuelle-situation.html">Aktuelle Situation</a></li>
+          <li><a href="reformvorschlaege.html">Reformvorschläge</a></li>
+          <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+          <li><a href="quellen.html">Quellen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <header class="seitenkopf">
+      <div class="seitenkopf-bild">
+        <img src="img/quiz-lernen-1600.webp"
+             srcset="img/quiz-lernen-800.webp 800w, img/quiz-lernen-1600.webp 1600w"
+             sizes="100vw" width="1600" height="900" fetchpriority="high" style="object-position: 50% 30%"
+             alt="Eine Gruppe junger Leute sitzt an einem Tisch um einen Laptop und lacht.">
+      </div>
+      <div class="inhalt seitenkopf-titel"><h1>Quiz</h1></div>
+    </header>
+    <div class="massband massband-schmal" aria-hidden="true"></div>
+
+    <div class="inhalt seiten-intro">
+      <p class="seitenkopf-unterzeile">Zehn Fragen zur Rente, eine nach der anderen. Die Antworten findest du alle auf dieser Website, die meisten auf der Seite <a href="entwicklung.html">Entwicklung</a>.</p>
+    </div>
+
+    <section class="abschnitt" aria-label="Quiz">
+      <div class="inhalt">
+        <div class="quiz" id="quiz">
+          <div class="quiz-fortschritt">
+            <p class="quiz-fortschritt-text" id="quiz-fortschritt-text">Frage 1 von 10</p>
+            <div class="quiz-band" id="quiz-band" role="progressbar" aria-label="Fortschritt im Quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <div class="quiz-band-fuellung"></div>
+            </div>
+          </div>
+          <div class="quiz-inhalt" id="quiz-inhalt">
+            <p class="quiz-noscript">Das Quiz braucht JavaScript. Ist es ausgeschaltet, kannst du die Fragen leider nicht beantworten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="massband massband-schmal" aria-hidden="true"></div>
+    <div class="inhalt fuss-innen">
+      <div>
+        <p class="fuss-projekt">Projekt einer Schülergruppe der BOS Coburg im Rahmen von econo=me 2026/27</p>
+        <p>Stand der Zahlen: Dezember 2026</p>
+      </div>
+      <div>
+        <p>Die Rechner auf dieser Website sind vereinfachte Modellrechnungen. Sie ersetzen keine Rentenberatung.</p>
+        <ul class="fuss-links">
+          <li><a href="quellen.html">Quellen</a></li>
+          <li><a href="#inhalt">Nach oben</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/navigation.js"></script>
+  <script type="module" src="js/quiz.js"></script>
+</body>
+</html>
