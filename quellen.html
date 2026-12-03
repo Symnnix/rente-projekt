@@ -61,6 +61,7 @@
         <li><a href="#q-betriebsrente">Betriebsrente und Ausland</a></li>
         <li><a href="#q-fotos">Fotos</a></li>
         <li><a href="#q-schriften">Schriften</a></li>
+        <li><a href="#q-prompt">Prompt für die KI</a></li>
       </ul>
     </div>
 
@@ -301,6 +302,236 @@
               <a href="https://fontsource.org/fonts/atkinson-hyperlegible-next">https://fontsource.org/fonts/atkinson-hyperlegible-next</a>
             </li>
           </ul>
+        </section>
+
+        <section class="quellen-gruppe" id="q-prompt" aria-labelledby="q-prompt-titel">
+          <h2 id="q-prompt-titel">Prompt für die KI</h2>
+          <p>Diese Website hat die KI Claude Code von Anthropic nach unseren Vorgaben gebaut. Dafür haben wir ihr den folgenden Prompt gegeben. Danach haben wir im Chat mit der KI noch einiges angepasst, zum Beispiel zwei Fotos und das Blau.</p>
+          <details class="prompt">
+            <summary>Prompt anzeigen</summary>
+            <pre class="prompt-text">Bau mir eine Website für unsere VWL-Projektarbeit und veröffentliche sie über GitHub Pages. Wir sind fünf Schüler der BOS Coburg und nehmen mit dem Projekt am Wettbewerb econo=me teil. Thema ist das deutsche Rentensystem. Die Seite soll Jugendlichen erklären, wie die Rente funktioniert, wo die Probleme liegen und welche drei Reformvorschläge wir für sinnvoll halten. Wenn dir etwas Wichtiges unklar ist, frag nach. Kleinere Gestaltungsentscheidungen triffst du selbst.
+
+# Technik
+
+- Statische Seite aus HTML, CSS und Vanilla-JavaScript. Kein Framework, kein Build-Schritt, damit GitHub Pages alles direkt ausliefert.
+- Mehrere HTML-Seiten mit einer gemeinsamen CSS-Datei und derselben Navigation auf jeder Seite (oben fixiert, auf dem Handy als Menü-Button). Jede Seite hat ihre eigene URL.
+- Mobile first. Die meisten Besucher sind Jugendliche am Handy. Ab 360 px Breite muss alles sauber funktionieren, auch die Rechner und das Quiz.
+- Diagramme als eigenes SVG oder mit Chart.js über CDN. Sonst keine externen Abhängigkeiten.
+- Barrierearm: guter Kontrast, Labels an allen Eingabefeldern, alles per Tastatur bedienbar.
+- Die Rechenlogik kommt als reine Funktionen in eigene Dateien (ES-Module), getrennt von der Oberfläche. Alle Rechengrößen stehen zentral in js/config.js, jeweils mit Kommentar zu Quelle und Stand.
+- README.md mit kurzer Projektbeschreibung und einer Liste, welche Werte in config.js jedes Jahr aktualisiert werden müssen.
+- Leere Datei .nojekyll im Hauptordner.
+
+# Gestaltung
+
+Farben: Gelb und Blau als Hauptfarben, dazu Schwarz und Creme (Creme als Seitenhintergrund). Wähl konkrete Töne, die gut zusammenpassen und lesbar sind, und leg sie als CSS-Variablen an. Der Stil soll modern und ruhig sein, eher wie ein gut gemachtes Erklärmagazin als wie eine Behördenseite. Keine Emojis, keine Stockfotos. Einfache SVG-Icons oder Illustrationen sind okay.
+
+# Texte
+
+Alles auf Deutsch, in einfacher Sprache für 16- bis 20-Jährige, Ansprache mit "du". Unsere eigenen Texte (siehe unten) übernimmst du inhaltlich unverändert, Rechtschreibung und Satzbau darfst du glätten. Wo du selbst Text ergänzt, nimm nur Fakten aus diesem Prompt oder aus Quellen, die auf der Quellenseite stehen. Erfinde keine Zahlen.
+
+Die Texte sollen nach Menschen klingen und nicht nach KI. Also: keine Gedankenstriche (einzige Ausnahme ist unser Banner-Zitat), keine Floskeln wie "spielt eine entscheidende Rolle" oder "unterstreicht die Bedeutung", keine Sätze nach dem Muster "nicht nur ..., sondern auch ...", keine Dreierreihungen als Stilmittel, keine Stichpunkte mit fett gesetzter Überschrift und Doppelpunkt, kein Zusammenfassungsabsatz am Seitenende. Lieber kurze, konkrete Sätze mit Zahlen.
+
+# Seiten
+
+Navigation in dieser Reihenfolge: Start, Entwicklung, Aktuelle Situation, Reformvorschläge, Quiz, Quellen.
+
+Footer auf jeder Seite: "Projekt einer Schülergruppe der BOS Coburg im Rahmen von econo=me 2026/27", "Stand der Zahlen: Dezember 2026" und der Hinweis, dass die Rechner vereinfachte Modellrechnungen sind und keine Rentenberatung ersetzen.
+
+## 1. Startseite (index.html)
+
+Großes Banner mit unserem Leitsatz, wörtlich:
+„Unsere Zukunft beginnt nicht erst mit 67 – sondern mit den Entscheidungen, die wir heute treffen.“
+
+Darunter unser Einleitungstext:
+„Rente? Geht uns alle an. Deswegen beschäftigen wir uns im Rahmen der Projektarbeit econo=me mit dem deutschen Rentensystem. Unser Ziel ist es, Jugendlichen die Rente verständlich zu machen und sinnvolle Reformvorschläge aufzuzeigen.“
+
+Dann ein kurzer Überblick (drei bis fünf Sätze), der Ziel und Leitfrage des Projekts ausformuliert. Unsere Leitfrage:
+„Wie kann ein System, das Millionen Menschen absichern soll, langfristig funktionieren, ohne zukünftige Generationen übermäßig zu belasten?“
+
+Darunter Kacheln zu den Unterseiten und ein gut sichtbarer Button zum Rentenrechner.
+
+## 2. Entwicklung (entwicklung.html)
+
+Die Geschichte der Rente als vertikaler Zeitstrahl:
+
+- 1889: Unter Reichskanzler Otto von Bismarck wird die gesetzliche Rentenversicherung beschlossen, 1891 tritt sie in Kraft. Sie soll ältere und arbeitsunfähige Menschen finanziell absichern. Altersrente gibt es anfangs erst ab 70.
+- 1916: Das Rentenalter wird auf 65 Jahre gesenkt.
+- 1957: Große Rentenreform unter Bundeskanzler Konrad Adenauer. Die Renten werden an die Lohnentwicklung gekoppelt, und das Umlageverfahren wird eingeführt: Die Beschäftigten von heute finanzieren mit ihren Beiträgen die Renten der heutigen Rentner. Dieses System gilt bis heute.
+- 1990: Nach der Wiedervereinigung werden die Rentensysteme von Ost und West schrittweise zusammengeführt.
+- 2001: Die Riester-Rente wird eingeführt. Der Staat fördert damit private Altersvorsorge zusätzlich zur gesetzlichen Rente.
+- 2007: Der Bundestag beschließt, das Rentenalter schrittweise von 65 auf 67 Jahre anzuheben.
+- 2023: Seit dem 1. Juli 2023 gilt in Ost und West derselbe Rentenwert.
+- 2026: Das Rentenpaket 2025 tritt am 1. Januar 2026 in Kraft. Das Rentenniveau wird bis 2031 bei 48 Prozent gehalten.
+
+Am Ende der Seite ein Hinweis auf das Quiz.
+
+## 3. Aktuelle Situation (aktuelle-situation.html)
+
+### Einleitung (unser Text)
+
+„Das deutsche Rentensystem steht vor einer großen Herausforderung: dem demografischen Wandel. Während die Gesellschaft immer älter wird, kommen weniger junge Menschen nach, die in das Rentensystem einzahlen. Dadurch gerät die Finanzierung der Renten zunehmend unter Druck und die Zahl der Beitragszahlenden im Verhältnis zu den Rentnerinnen und Rentnern sinkt. Um die Renten weiterhin zu sichern, muss der Staat immer mehr Geld aufbringen, was zu steigenden Belastungen für Steuerzahlende führt. Gleichzeitig können höhere Rentenbeiträge die finanzielle Situation der jüngeren Generation zusätzlich erschweren. Auch ein sinkendes Rentenniveau und die Gefahr von Altersarmut beschäftigen viele Menschen. Besonders junge Erwachsene fragen sich deshalb, ob sie im Alter noch ausreichend abgesichert sein werden. Die Diskussion um die Rente ist somit nicht nur eine finanzielle, sondern auch eine Frage der Generationengerechtigkeit. Wie kann ein System, das Millionen Menschen absichern soll, langfristig funktionieren, ohne zukünftige Generationen übermäßig zu belasten?“
+
+### Aktuelle Probleme
+
+Als Karten oder aufklappbare Elemente, je zwei bis drei Sätze: demografischer Wandel und Überalterung der Gesellschaft, weniger Beitragszahler, sinkendes Rentenniveau, Altersarmut, steigende Kosten für den Staat (er muss immer mehr Steuergeld zuschießen), steigende Rentenbeiträge, steigende Lebenshaltungskosten, Generationengerechtigkeit (jüngere Menschen haben Angst vor Altersarmut). Darunter hervorgehoben: Am Ende läuft alles auf ein Finanzierungsproblem hinaus.
+
+Verwende in den Karten diese Zahlen:
+- Bis 2031 gilt die Haltelinie: Das Rentenniveau bleibt bei 48 Prozent. Laut Rentenversicherungsbericht 2026 sinkt es danach bis 2040 auf 46,4 Prozent.
+- Der Beitragssatz liegt seit 2018 bei 18,6 Prozent und bleibt 2027 so. Laut Rentenversicherungsbericht 2026 steigt er 2028 auf 19,8 Prozent.
+- Die Rücklage der Rentenversicherung liegt Ende 2026 bei rund 31 Milliarden Euro, also knapp einer Monatsausgabe.
+
+### Was sich gerade ändert (Stand Dezember 2026)
+
+- Rentenanpassung: Zum 1. Juli 2026 sind die Renten um 4,24 Prozent gestiegen, der aktuelle Rentenwert von 40,79 auf 42,52 Euro. Dazu ein kleines Balkendiagramm der Rentenanpassungen in Prozent (West/Ost): 2020: 3,45/4,20; 2021: 0/0,72; 2022: 5,35/6,12; 2023: 4,39/5,86; ab 2024 einheitlich: 2024: 4,57; 2025: 3,74; 2026: 4,24.
+- Rentenpaket 2025 (seit 1. Januar 2026): Haltelinie von 48 Prozent bis 2031. Mütterrente III: Für vor 1992 geborene Kinder werden drei statt zweieinhalb Jahre Kindererziehungszeit angerechnet; das Gesetz soll 2027 in Kraft treten, falls das technisch später klappt, wird rückwirkend gezahlt. Das Anschlussverbot ist aufgehoben: Wer die Regelaltersgrenze erreicht hat, kann leichter befristet beim bisherigen Arbeitgeber weiterarbeiten.
+- Minijobs: Seit 1. Juli 2026 können Minijobber erstmals in die Rentenversicherungspflicht zurückkehren. Damit erwerben sie Rentenansprüche, und die Zeit zählt voll für die Wartezeit.
+- Seit 1. Januar 2023 gibt es bei vorgezogenen Altersrenten keine Hinzuverdienstgrenze mehr.
+- Zum 1. Januar 2027 steigt die Beitragsbemessungsgrenze der Rentenversicherung auf 8.850 Euro im Monat.
+- Rentenkommission: Die Alterssicherungskommission der Bundesregierung hat am 23. Juni 2026 33 Empfehlungen vorgelegt. Unter anderem soll die Regelaltersgrenze nach 2031 an die Lebenserwartung gekoppelt werden (nach aktuellen Daten von 67 auf 67,5 Jahre zwischen 2031 und 2041), der Nachhaltigkeitsfaktor soll nach 2031 wieder greifen, die abschlagsfreie Rente nach 45 Versicherungsjahren soll wegfallen, und es soll eine gesetzliche Kapitalrente kommen. Laut Medienberichten soll der Gesetzentwurf noch vor Weihnachten 2026 ins Kabinett. Prüf den aktuellen Stand im Netz, bevor du ihn auf die Seite schreibst.
+
+### Rentenrechner (Herzstück dieser Seite, Anker #rentenrechner)
+
+Der Rechner zeigt, wie viel gesetzliche Rente man nach heutigem Recht ungefähr bekommt und wie groß die Rentenlücke ist. Er gilt nicht für Beamte.
+
+Eingaben mit Startwerten:
+- Geburtsjahr (Startwert 2007)
+- Alter bei Beginn der Beitragszahlung (Startwert 20)
+- Bruttogehalt pro Monat, mit zwei Schnellauswahl-Buttons: "Mindestlohn Vollzeit" (14,60 Euro pro Stunde ab 2027, rund 2.531 Euro bei 40 Stunden pro Woche) und "Durchschnittsverdienst" (51.944 Euro im Jahr, also 4.328,67 Euro im Monat)
+- Nettogehalt pro Monat (optional). Bleibt das Feld leer, rechnet der Rechner mit 65 Prozent vom Brutto und zeigt im Ergebnis deutlich an, dass das nur eine grobe Schätzung ist.
+- Gewünschtes Rentenalter (Schieberegler 63 bis 70, Startwert ist die Regelaltersgrenze)
+- Jahre ohne Rentenbeiträge, zum Beispiel Studium oder Auszeit (Startwert 0)
+- Anzahl Kinder (Startwert 0). Jedes Kind bringt vereinfacht 3 Entgeltpunkte für Kindererziehungszeiten.
+- Szenario Rentenniveau: "48 Prozent (Haltelinie gilt weiter)", "46,4 Prozent (Modellrechnung für 2040 laut Rentenversicherungsbericht 2026)" oder ein eigener Wert per Schieberegler zwischen 40 und 48 Prozent
+- Zielquote für die Lücke: Schieberegler 60 bis 90 Prozent des heutigen Nettogehalts, Startwert 80 Prozent
+- Schalter "Ich bin oder werde Beamtin/Beamter". Ist er aktiv, erscheint statt des Ergebnisses ein Hinweis: Beamte zahlen nicht in die gesetzliche Rentenversicherung und bekommen später eine Pension nach eigenen Regeln, deshalb gilt der Rechner für sie nicht.
+
+Rechnung (alles in heutiger Kaufkraft, alle Werte aus config.js):
+1. Regelaltersgrenze nach Geburtsjahr (§ 235 SGB VI): ab Jahrgang 1964 genau 67 Jahre. Jahrgänge 1959 bis 1963: 66 Jahre plus 2 Monate für jedes Jahr nach 1958 (1963 also 66 Jahre und 10 Monate). Jahrgänge 1947 bis 1958: 65 Jahre plus 1 Monat für jedes Jahr nach 1946 (1958 also 66 Jahre).
+2. Beitragsjahre = Rentenalter - Einstiegsalter - Jahre ohne Beiträge (nicht unter 0).
+3. Entgeltpunkte pro Jahr = min(Bruttogehalt x 12; Beitragsbemessungsgrenze 2026 von 101.400 Euro) / vorläufiges Durchschnittsentgelt 2026 von 51.944 Euro. Annahme: Das Gehalt wächst genauso schnell wie die Durchschnittslöhne. Diese Annahme muss sichtbar unter dem Ergebnis stehen.
+4. Entgeltpunkte gesamt = Entgeltpunkte pro Jahr x Beitragsjahre + 3 x Anzahl Kinder.
+5. Zugangsfaktor: Für jeden Monat vor der Regelaltersgrenze werden 0,3 Prozent abgezogen, für jeden Monat danach kommen 0,5 Prozent dazu. Früher in Rente geht es frühestens mit 63 und nur mit mindestens 35 Versicherungsjahren, sonst erscheint ein Hinweis. Nach geltendem Recht gibt es für Jahrgänge ab 1964 mit 45 Versicherungsjahren ab 65 keinen Abschlag. Bau das ein und weise darauf hin, dass die Bundesregierung diese Regel abschaffen will.
+6. Bruttorente pro Monat = Entgeltpunkte gesamt x Zugangsfaktor x aktueller Rentenwert (42,52 Euro, gültig vom 1. Juli 2026 bis 30. Juni 2027) x (gewähltes Rentenniveau / 48).
+7. Rente nach Kranken- und Pflegeversicherung: Abzug Krankenversicherung 7,3 Prozent plus halber durchschnittlicher Zusatzbeitrag (2,9 Prozent / 2 = 1,45 Prozent), Pflegeversicherung 3,6 Prozent, ohne Kinder 4,2 Prozent (Rentner zahlen den Pflegebeitrag allein). Steuern werden nicht eingerechnet. Weise darauf hin, dass Renten ab einem Rentenbeginn im Jahr 2058 voll steuerpflichtig sind.
+8. Ziel = Zielquote x Nettogehalt. Lücke = Ziel - Rente nach Kranken- und Pflegeversicherung. Ist das Ergebnis negativ, steht da, dass nach dieser Rechnung keine Lücke bleibt.
+
+Ausgabe: Regelaltersgrenze, Jahr des Rentenbeginns, Beitragsjahre, Entgeltpunkte, Bruttorente, Rente nach Kranken- und Pflegeversicherung, Ziel und Lücke. Dazu ein einfaches Balkendiagramm mit Netto heute, Rente und Lücke. Unter dem Ergebnis ein Button "Wie viel müsste ich sparen, um die Lücke zu schließen?", der zum Renditerechner auf der Reformseite springt und Lücke sowie Jahre bis zur Rente als URL-Parameter mitgibt.
+
+Kontrollwert: Durchschnittsverdienst (4.328,67 Euro brutto), Einstieg mit 22, Rente mit 67, Geburtsjahr 1990, 48 Prozent, keine Kinder. Das ergibt 45,0 Entgeltpunkte und 1.913,40 Euro Bruttorente. Das ist die offizielle Standardrente ab 1. Juli 2026, und dein Test muss sie exakt treffen.
+
+## 4. Reformvorschläge (reformvorschlaege.html)
+
+Kurze Einleitung (ein bis zwei Sätze). Danach drei Abschnitte, jeweils mit Umsetzung, Vorteilen und Nachteilen (auf dem Desktop nebeneinander) und einem Kasten "So wird darüber gerade diskutiert". Unsere Texte:
+
+### Reform 1: Einführung des Aktienmarkts in das Rentensystem (kapitalgedeckte Rente)
+
+Umsetzung: „Ein Reformvorschlag wäre, den Aktienmarkt stärker in das deutsche Rentensystem einzubeziehen. Dabei würde ein Teil der Rentenbeiträge in einen staatlichen Fonds eingezahlt und langfristig am Kapitalmarkt, beispielsweise in Aktien und Fonds, investiert werden. Jeder Arbeitnehmer würde abhängig von seinem Einkommen einen bestimmten Beitrag leisten. Menschen mit geringerem Einkommen könnten dabei durch staatliche Zuschüsse unterstützt werden. Durch die langfristigen Investitionen könnten zusätzliche Gewinne entstehen, die später zur Finanzierung der Renten verwendet werden.“
+
+Vorteile:
+- Die Rente wäre nicht mehr ausschließlich von den Beiträgen der aktuell Beschäftigten abhängig.
+- Durch langfristige Investitionen könnten höhere Renditen erzielt werden.
+- Das Rentensystem wäre breiter aufgestellt und könnte den demografischen Wandel besser abfedern.
+
+Nachteile:
+- Aktien unterliegen Kursschwankungen, weshalb Verluste möglich sind.
+- Es besteht keine Garantie auf eine bestimmte Rendite.
+- Die Investitionen müssen langfristig und verantwortungsvoll verwaltet werden.
+
+Kasten "So wird darüber gerade diskutiert":
+- Die Alterssicherungskommission der Bundesregierung hat am 23. Juni 2026 eine verpflichtende "gesetzliche Kapitalrente" empfohlen. Dafür soll ein zusätzlicher Beitrag von 2 Prozent fällig werden, den Beschäftigte und Arbeitgeber je zur Hälfte zahlen. Das Geld soll auf individuellen Kapitalkonten liegen und nach schwedischem Vorbild zentral verwaltet und angelegt werden. Laut Medienberichten gibt es dafür bisher nur Eckpunkte. Prüf den aktuellen Stand.
+- Frühstart-Rente: Der Bundestag hat sie am 16. Oktober 2026 beschlossen, sie soll am 1. Januar 2027 in Kraft treten. Der Staat zahlt Kindern vom 6. bis zum 18. Geburtstag 10 Euro im Monat in ein kapitalgedecktes Vorsorgedepot, das sind insgesamt 1.440 Euro. Zuerst bekommen das die Jahrgänge 2020 und 2021.
+
+### Renditerechner (in Reform 1, Anker #renditerechner)
+
+Eingaben:
+- Monatlicher Sparbetrag in Euro. Dazu ein Feld für das Bruttogehalt und ein Button "Modell Kapitalrente: 2 Prozent vom Brutto", der den Sparbetrag daraus berechnet.
+- Laufzeit in Jahren (Startwert 45 oder aus den URL-Parametern)
+- Angenommene Rendite pro Jahr (Schieberegler 0 bis 10 Prozent, Startwert 5)
+- Kosten pro Jahr (Schieberegler 0 bis 2 Prozent, Startwert 0,3)
+- Inflation pro Jahr (Startwert 2 Prozent)
+- Auszahldauer in Jahren (Startwert 20)
+
+Rechnung: Monatszins r = (1 + Rendite - Kosten)^(1/12) - 1. Endkapital = Sparrate x ((1 + r)^n - 1) / r mit n = Laufzeit x 12; bei r = 0 einfach Sparrate x n. Kaufkraft heute = Endkapital / (1 + Inflation)^Laufzeit. Monatliche Zusatzrente in heutiger Kaufkraft: das Kapital in heutiger Kaufkraft als Annuität über die Auszahldauer, mit 1 Prozent realem Zins pro Jahr (Wert in config.js).
+
+Ausgabe: eingezahlter Betrag, Erträge, Endkapital, Endkapital in heutiger Kaufkraft, monatliche Zusatzrente. Dazu ein Liniendiagramm, das das Kapital über die Jahre bei 3, 5 und 7 Prozent Rendite zeigt. Kommen Lücke und Jahre per URL-Parameter, rechnet der Rechner zusätzlich rückwärts aus, welche monatliche Sparrate die Lücke mit denselben Annahmen schließen würde. Gut sichtbar darunter: Aktienkurse schwanken, Verluste sind möglich, die Rendite ist eine Annahme und keine Garantie.
+
+### Reform 2: Gewinnung zusätzlicher Arbeitskräfte (Ausgleich des demografischen Wandels)
+
+Umsetzung: „Ein weiterer Reformvorschlag wäre, mehr Menschen in den Arbeitsmarkt zu integrieren, um die Zahl der Beitragszahler zu erhöhen. Das ist besonders wichtig, weil die Bevölkerung immer älter wird und gleichzeitig weniger junge Menschen nachkommen. Dadurch müssen immer weniger Arbeitnehmer die Renten von immer mehr älteren Menschen finanzieren. Eine Möglichkeit wäre, die Integration von Geflüchteten und Zuwanderern in den Arbeitsmarkt zu verbessern. Dafür müssten beispielsweise Sprachkurse, Qualifizierungsmaßnahmen und die Anerkennung ausländischer Berufsabschlüsse erleichtert werden. Ziel sollte es sein, dass möglichst viele Menschen schnell eine sozialversicherungspflichtige Beschäftigung aufnehmen können. Ein Beispiel dafür ist die Entwicklung der sozialversicherungspflichtig beschäftigten Menschen ohne deutsche Staatsangehörigkeit: Im Juni 2014 waren es etwa 2,58 Millionen, im Juni 2024 bereits rund 5,58 Millionen.“
+
+Prüf die beiden Zahlen an der Beschäftigungsstatistik der Bundesagentur für Arbeit. Stimmen sie nicht, nimm die richtigen und nenne die Quelle. Findest du keine Bestätigung, lass die Zahlen weg und sag mir am Ende Bescheid.
+
+Vorteile:
+- Mehr Arbeitnehmer zahlen in die Rentenkasse ein.
+- Die finanzielle Belastung des Rentensystems kann auf mehr Menschen verteilt werden.
+- Dem Fachkräftemangel kann entgegengewirkt werden.
+- Die Integration in den Arbeitsmarkt ermöglicht Menschen eine bessere gesellschaftliche Teilhabe.
+
+Nachteile:
+- Der Rückgang der Menschen im erwerbsfähigen Alter kann durch Zuwanderung nur zum Teil ausgeglichen werden.
+- Sprachkurse, Qualifizierungsmaßnahmen und die Anerkennung von Berufsabschlüssen kosten zunächst Geld und Zeit.
+- Die zusätzlichen Beitragszahler erwerben selbst Rentenansprüche, die später finanziert werden müssen.
+
+Merksatz unter dem Abschnitt: „Entscheidend ist dabei nicht allein die Zuwanderung, sondern dass Menschen möglichst schnell eine sozialversicherungspflichtige Arbeit aufnehmen können.“
+
+Kasten "So wird darüber gerade diskutiert": Laut Bundesagentur für Arbeit ist die Zahl der Menschen im erwerbsfähigen Alter mit deutscher Staatsangehörigkeit zwischen 2014 und 2024 um rund 3,9 Millionen gesunken, und der Beschäftigungsaufbau zwischen Juni 2014 und Juni 2025 kam überwiegend von ausländischen Beschäftigten.
+
+### Reform 3: Gesetzlich verpflichtende betriebliche Altersvorsorge (Beispiel Niederlande)
+
+Umsetzung: „Arbeitgeber werden gesetzlich verpflichtet, für ihre Beschäftigten eine betriebliche Altersvorsorge einzurichten. Die Beiträge werden in einen Pensionsfonds eingezahlt und zum Beispiel in Aktien, Anleihen und andere Anlageformen investiert. Zwei Drittel der Beiträge übernimmt der Arbeitgeber, ein Drittel trägt der Arbeitnehmer selbst. Bemessungsgrundlage ist das Bruttogehalt.“
+
+Vorteile:
+- Langfristig höheres Rentenniveau durch zusätzliche Altersvorsorge neben der gesetzlichen Rente.
+- Die gesetzliche Rente muss die Absicherung im Alter nicht mehr allein tragen, sie verteilt sich auf mehrere Säulen.
+- Beschäftigte können sich besser gegen Altersarmut absichern.
+- Durch langfristige Investitionen können Renditen erzielt werden, die das angesparte Kapital erhöhen.
+
+Nachteile:
+- Kurz- und mittelfristig höhere finanzielle Belastung für Arbeitnehmer und Arbeitgeber durch zusätzliche Beiträge.
+- Kapitalanlagen unterliegen Kursschwankungen, wodurch Verluste möglich sind.
+- Besonders für Geringverdiener können die zusätzlichen Beiträge das verfügbare Einkommen im Alltag verringern.
+
+Kasten "So wird darüber gerade diskutiert":
+- Niederlande: Dort gibt es kein allgemeines Gesetz, das jeden Arbeitgeber zur Betriebsrente verpflichtet. Die hohe Abdeckung (rund 90 Prozent der Beschäftigten) entsteht über Tarifverträge und Branchen-Pensionsfonds, deren Teilnahme der Staat für ganze Branchen verbindlich macht. Die Beiträge werden auf das Gehalt oberhalb eines Freibetrags (Franchise) berechnet. Prüf diese Angaben an einer verlässlichen Quelle, zum Beispiel OECD "Pensions at a Glance" oder De Nederlandsche Bank, und zitier sie.
+- Deutschland: Die Rentenkommission des DGB hat im Juni 2026 gefordert, dass alle Arbeitgeber ihren Beschäftigten eine Betriebsrente zahlen müssen, und zwar 2 Prozent des Bruttolohns, mindestens 988 Euro im Jahr.
+
+## 5. Quiz (quiz.html)
+
+- 10 Multiple-Choice-Fragen mit je vier Antworten, die meisten zur Entwicklung der Rente, ein paar zur aktuellen Situation. Jede Frage muss sich mit dem Inhalt der Website beantworten lassen.
+- Eine Frage nach der anderen, Antworten in zufälliger Reihenfolge. Nach jeder Antwort sofort richtig oder falsch mit einem Satz Erklärung. Am Ende die Punktzahl und ein Button "Nochmal spielen".
+
+## 6. Quellen (quellen.html)
+
+Nach Themen gruppiert, jeweils Titel, Herausgeber, Link und "abgerufen im Dezember 2026". Entferne Tracking-Parameter wie ?utm_source=... und Anker wie #_v2wpufnl. Diese Quellen müssen drauf, dazu alle, die du selbst beim Prüfen verwendest:
+
+- https://www.bundesregierung.de/breg-de/aktuelles/rentenanpassung-2026-2337000
+- https://www.bundesregierung.de/breg-de/aktuelles/rentenpaket-2025-2368678
+- https://www.bundesregierung.de/breg-de/suche/gesetzliche-neuregelungen-juli-2026-2445388
+- https://www.bundesregierung.de/breg-de/suche/beitragsbemessungsgrenzen-2027-2454638
+- https://www.bundesregierung.de/breg-de/aktuelles/rentenversicherungsbericht-2026-2461526
+- https://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/faq-rentenreform-2444534
+- https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260305-rentenanpassung-2026.html
+- https://www.deutsche-rentenversicherung.de/SharedDocs/FAQ/Gesetzesaenderungen/Rentenanpassung/FAQ-Rentenanpassung-2026/Rentenanpassung-2026.html
+- https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250910-sv-rechengroessen-vo-2026.html
+- https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261120-sv-rechengroessen-vo-2027
+- https://www.deutsche-rentenversicherung.de/SharedDocs/FAQ/fruehstartrente/fruehstartrente_liste.html
+- https://bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/8-sgb-iv-aenderungsgesetz.html
+- https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/zusatzbeitragssatz-gkv-2027-festgelegt
+- https://www.arbeitsagentur.de/presse/2026-25-beschaeftigungswachstum-wird-von-auslaendischen-arbeitnehmern-getragen
+- https://www.dgb.de/presse/pressemitteilungen/pressemitteilung/dgb-rentenkommission-legt-empfehlungen-fuer-gerechte-alterssicherung-vor/
+- https://www.tagesschau.de/wirtschaft/verbraucher/rente-reform-vorbilder-100.html
+
+# Testen
+
+- Ein kleines Node-Testskript für die Rechenfunktionen: mindestens der Kontrollwert Standardrente, die Regelaltersgrenze für die Jahrgänge 1958, 1960 und 2007, ein Endkapital-Fall gegen die Formel von Hand, Sparrate 0 und Rendite 0.
+- Alle Seiten mit Playwright (oder etwas Vergleichbarem) bei 375 px und 1280 px Breite öffnen, Screenshots anschauen, die Konsole auf Fehler prüfen und alle internen Links testen. Fehler behebst du selbst, bevor du veröffentlichst.
+
+# Veröffentlichen
+
+Leg mit der GitHub CLI (gh) ein neues öffentliches Repository namens rente-projekt an (ist der Name vergeben, nimm einen ähnlichen). Committe alles, push auf main und aktiviere GitHub Pages mit Branch main und Ordner /. Falls gh nicht angemeldet ist, sag mir Bescheid, dann führe ich gh auth login aus. Warte, bis die Seite online ist, ruf die Live-URL einmal auf und prüf sie. Gib mir am Ende den Link und eine kurze Liste der Stellen, an denen du Fakten geändert oder weggelassen hast.</pre>
+          </details>
+          <p class="klein"><a href="prompt/website-prompt.txt" download>Prompt als Textdatei herunterladen</a></p>
         </section>
 
       </div>

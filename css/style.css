@@ -1475,6 +1475,35 @@ fieldset.feld legend { padding: 0; margin-bottom: 0.4rem; }
 }
 .quellen-inhalt a:hover { background: var(--gelb); }
 
+/* Prompt für die KI (aufklappbar) */
+.prompt {
+  margin: 1.25rem 0 1rem;
+  border: var(--linie);
+  background: var(--papier);
+  max-width: 52rem;
+}
+.prompt summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--schrift-titel);
+  font-weight: 750;
+  font-size: 1.05rem;
+  background: var(--gelb);
+}
+.prompt summary:hover { background: var(--creme); }
+.prompt[open] summary { border-bottom: var(--linie); }
+.prompt-text {
+  margin: 0;
+  padding: 1rem 1.1rem 1.25rem;
+  max-height: 70vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--schrift-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
 /* --------------------------------------------------------------------------
    Fußzeile
    -------------------------------------------------------------------------- */
